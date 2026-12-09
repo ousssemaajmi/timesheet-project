@@ -23,7 +23,7 @@ public class UserServiceImpl implements IUserService {
 	@Override
 	public List<User> retrieveAllUsers() { 
 
-		return null;
+		return java.util.Collections.emptyList();
 	}
 
 
@@ -83,6 +83,7 @@ public class UserServiceImpl implements IUserService {
 			u =  userRepository.findById(Long.parseLong(id)).get();
 
 		} catch (Exception e) {
+			l.error("error in retrieveUser() : " + e);
 		}
 
 		return u;
